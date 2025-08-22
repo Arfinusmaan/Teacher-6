@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern Teacher Portfolio Design System */
+
+@layer base {
+  :root {
+    /* Theme Colors - Changes with theme switcher */
+    --theme-primary: 220 91% 54%;         /* Blue by default */
+    --theme-primary-dark: 220 91% 44%;
+    --theme-primary-light: 220 91% 74%;
+    --theme-secondary: 30 100% 60%;       /* Orange accent */
+    --theme-accent: 280 89% 67%;          /* Purple accent */
+    
+    /* Fixed UI Colors - Never change */
+    --background: 240 10% 96%;            /* Light muted background */
+    --background-light: 240 10% 98%;      /* Lighter muted */
+    --surface: 0 0% 100%;                 /* White cards */
+    --surface-glass: 0 0% 100% / 0.8;     /* Glass cards */
+    
+    /* Text Colors */
+    --foreground: 240 10% 9%;             /* Dark text */
+    --foreground-muted: 240 4% 46%;       /* Muted text */
+    --foreground-subtle: 240 4% 64%;      /* Subtle text */
+    
+    /* Interactive - Uses theme colors */
+    --border: 240 6% 90%;                 /* Light border */
+    --ring: var(--theme-primary);         /* Focus ring uses theme */
+    
+    /* Gradients - Uses theme colors */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--theme-primary)) 0%, hsl(var(--theme-accent)) 50%, hsl(var(--theme-secondary)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(var(--surface)) 0%, hsl(var(--surface)) 100%);
+    --gradient-accent: linear-gradient(90deg, hsl(var(--theme-secondary)) 0%, hsl(var(--theme-accent)) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsl(240 10% 9% / 0.1);
+    --shadow-glass: 0 8px 32px hsl(240 10% 9% / 0.15);
+    --shadow-glow: 0 0 30px hsl(var(--theme-primary) / 0.3);
+    
+    /* Effects */
+    --blur-glass: blur(10px);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius: 1rem;
+  }
+
+  /* Theme Variations */
+  .theme-red {
+    --theme-primary: 0 84% 60%;           /* Red */
+    --theme-primary-dark: 0 84% 50%;
+    --theme-primary-light: 0 84% 80%;
+    --theme-secondary: 25 100% 60%;       /* Orange-red */
+    --theme-accent: 340 75% 67%;          /* Pink-red */
+  }
+
+  .theme-green {
+    --theme-primary: 142 76% 36%;         /* Green */
+    --theme-primary-dark: 142 76% 26%;
+    --theme-primary-light: 142 76% 56%;
+    --theme-secondary: 160 84% 39%;       /* Teal */
+    --theme-accent: 120 100% 40%;         /* Bright green */
+  }
+
+  .theme-blue {
+    --theme-primary: 220 91% 54%;         /* Blue (default) */
+    --theme-primary-dark: 220 91% 44%;
+    --theme-primary-light: 220 91% 74%;
+    --theme-secondary: 200 98% 60%;       /* Light blue */
+    --theme-accent: 260 89% 67%;          /* Purple-blue */
+  }
+
+  .theme-purple {
+    --theme-primary: 262 83% 58%;         /* Purple */
+    --theme-primary-dark: 262 83% 48%;
+    --theme-primary-light: 262 83% 78%;
+    --theme-secondary: 290 84% 60%;       /* Magenta */
+    --theme-accent: 320 75% 67%;          /* Pink-purple */
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  /* Glass Card Effect - White cards */
+  .glass-card {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(240 6% 90% / 0.2);
+    background-color: hsl(var(--surface));
+    box-shadow: var(--shadow-glass);
+  }
+  
+  /* Gradient Text */
+  .gradient-text {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+  
+  /* Floating Animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  /* Glow Effect */
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  /* Scroll Snap */
+  .scroll-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  
+  /* Custom Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: hsl(var(--surface));
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--theme-primary));
+    border-radius: 3px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--theme-primary-dark));
+  }
+}
